@@ -1,4 +1,4 @@
-FROM alpine:3.23.6@sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0 AS toolbuild
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS toolbuild
 ARG TARGETARCH
 COPY build-packages-${TARGETARCH}.lock /packages.lock
 RUN set -eu; mkdir /packages; cd /packages; \
@@ -22,7 +22,7 @@ RUN set -eu; mkdir /src; cd /src; \
     ./configure --prefix=/opt/ike --with-openssl CFLAGS='-O2 -std=gnu11'; \
     make -j2; make install
 
-FROM alpine:3.23.6@sha256:85fe1e81d6758c208f3e1eed4338a1997e19d4be002d4dd32d3100c9a8c010a0
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 ARG TARGETARCH
 COPY packages-${TARGETARCH}.lock /packages.lock
 RUN set -eu; mkdir /packages; cd /packages; \
